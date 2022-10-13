@@ -23,8 +23,7 @@
 - User can unlike a story
 - User can see how many likes there are on a story
 
-
-5. Bonus: Topics/categories
+# Bonus: Topics/categories
 - User can follow another user
 - User can get a list of stories based on topics followed
 
