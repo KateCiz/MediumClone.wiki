@@ -87,7 +87,6 @@ As a user I want the ability to comment on stories....
 ## Update (Feed)
 * Navigate to my feed via Nav bar
 * each article has a menu (ellipsis) 
-* menu option to 'mute' story or author
 
 ## Delete
 * Navigate to my profile and click on 'following'
