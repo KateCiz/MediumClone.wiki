@@ -1,3 +1,41 @@
+
+## All endpoints that require authentication
+
+All endpoints that require a current user to be logged in.
+
+* Request: endpoints that require authentication
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: ?
+  * Body:
+
+    ```
+    {
+      "message": "Authentication required",
+      "statusCode": 401
+    }
+    ```
+
+## All endpoints that require proper authorization
+
+All endpoints that require authentication and the current user does not have the
+correct role(s) or permission(s).
+
+* Request: endpoints that require proper authorization
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: ?
+  * Body:
+
+    ```
+    {
+      "message": "Forbidden",
+      "statusCode": 403
+    }
+    ```
+
 ## /signup
 * GET sign up page
 
@@ -71,29 +109,113 @@ Example Request Body:
     ```
 
 ## /login
-* POST log in user - email + password (AUTHENTIFICATION REQUIRED)
+* POST log in user - email + password
+Logs in a current user with valid credentials and returns the current user's
+information.
+
+* Require Authentication: false
+* Request
+  * Method: POST
+  * Headers:
+    * Content-Type: ?
+  * Body:
+
+    ```
+    {
+      "email": "john.smith@gmail.com",
+      "password": "secret password"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: ?
+  * Body:
+
+    ```
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com",
+      "token": ""
+    }
+    ```
+
+* Error Response: Invalid credentials
+  * Status Code: 401
+  * Headers:
+    * Content-Type: ?
+  * Body:
+
+    ```
+    {
+      "message": "Invalid credentials",
+      "statusCode": 401
+    }
+    ```
+
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: ?
+  * Body:
+
+    ```
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "email": "Email is required",
+        "password": "Password is required"
+      }
+    }
+    ```
 
 ## /logout
 * DELETE log out user
 
 ## /me 
-* GET current user basic info (AUTHENTIFICATION REQUIRED)
+* GET current user basic info (AUTHENTICATION REQUIRED)
+
+Returns the information about the current user that is logged in.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: ?
+  * Body:
+
+    ```
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com"
+    }
+    ```
 
 ## /profiles/:userId
 * GET an author profile (includes stories owned by a user)
 
 ## /stories
 * GET user feed
-* POST user story (AUTHENTIFICATION REQUIRED)
+* POST user story (AUTHENTICATION REQUIRED)
 
 ## /stories/:storyId
 * GET single story
-* UPDATE story  (AUTHENTIFICATION REQUIRED)
-* DELETE story  (AUTHENTIFICATION REQUIRED)
+* UPDATE story  (AUTHENTICATION REQUIRED)
+* DELETE story  (AUTHENTICATION REQUIRED)
 
 ## /profiles/:userId/follows
 * GET list of authors followed
-* POST follow another user (AUTHENTIFICATION REQUIRED)
+* POST follow another user (AUTHENTICATION REQUIRED)
 * UPDATE/DELETE unfollow another user (AUTHENTIFICATION REQUIRED)
 
 ## /stories/:storyId/likes
