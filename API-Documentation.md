@@ -204,6 +204,31 @@ Returns the information about the current user that is logged in.
 ## /profiles/:userId
 * GET an author profile (includes stories owned by a user)
 
+If Profile is Current User's:
+* Require Authentication: true
+* Request
+  * Method: GET
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: ?
+  * Body:
+
+    ```
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith",
+      "imageUrl: 'image.url'
+      "bio": 'this is my bio'
+    },
+    Stories: {
+    
+    }
+    ```
+
 ## /stories
 * GET user feed
 * POST user story (AUTHENTICATION REQUIRED)
