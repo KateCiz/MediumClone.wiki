@@ -222,7 +222,6 @@ If Profile is Current User's:
       "firstName": "John",
       "lastName": "Smith",
       "imageUrl: 'image.url'
-      "bio": 'this is my bio'
     },
     Stories: {
     
@@ -249,7 +248,7 @@ If Profile is Another Users:
       "firstName": "John",
       "lastName": "Smith",
       "imageUrl: 'image.url'
-      "bio": 'this is my bio'
+      "bio": 'this is a user's bio'
     },
     Stories: {
     
