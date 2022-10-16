@@ -1,6 +1,15 @@
 ## /signup
 * GET sign up page
 * POST new user to database
+Example Request Body:
+
+{
+  "user":{
+    "username": "Jacob",
+    "email": "jake@jake.jake",
+    "password": "jakejake"
+  }
+}
 
 ## /login
 * POST log in user - email + password (AUTHENTIFICATION REQUIRED)
