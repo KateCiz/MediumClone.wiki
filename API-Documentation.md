@@ -1,17 +1,74 @@
 ## /signup
 * GET sign up page
-* POST new user to database
+
+* POST new user to database:
+
+Creates a new user, logs them in as the current user, and returns the current
+user's information.
+
+* Require Authentication: false
 
 Example Request Body:
 
 ```{
   "user": {
-    "username": "Jacob",
+    "firsName": "Jacob",
+    "lastName: "Sample",
     "email": "jake@jake.jake",
     "password": "jakejake"
   }
 }
 ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: ?
+  * Body:
+
+    ```
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com",
+      "token": ""
+    }
+    ```
+
+* Error response: User already exists with the specified email
+  * Status Code: 403
+  * Headers:
+    * Content-Type: ?
+  * Body:
+
+    ```
+    {
+      "message": "User already exists",
+      "statusCode": 403,
+      "errors": {
+        "email": "User with that email already exists"
+      }
+    }
+    ```
+
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: ?
+  * Body:
+
+    ```
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "email": "Invalid email",
+        "firstName": "First Name is required",
+        "lastName": "Last Name is required"
+      }
+    }
+    ```
 
 ## /login
 * POST log in user - email + password (AUTHENTIFICATION REQUIRED)
