@@ -226,6 +226,36 @@ If Profile is Current User's:
     },
     Stories: {
     
+    },
+    Following: {
+    }
+    ```
+
+If Profile is Another Users:
+* Require Authentication: false
+* Request
+  * Method: GET
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: ?
+  * Body:
+
+    ```
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith",
+      "imageUrl: 'image.url'
+      "bio": 'this is my bio'
+    },
+    Stories: {
+    
+    },
+    Followers: {
+                "totalFollowers": 400
     }
     ```
 
