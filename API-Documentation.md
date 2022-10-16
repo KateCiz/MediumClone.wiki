@@ -1,6 +1,7 @@
 ## /signup
 * GET sign up page
 * POST new user to database
+
 Example Request Body:
 
 ```{
