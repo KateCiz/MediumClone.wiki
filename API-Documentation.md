@@ -219,11 +219,11 @@ Returns the information about the current user that is logged in.
       "id": 1,
       "firstName": "John",
       "lastName": "Smith",
-      "imageUrl: 'image.url'
+      "imageUrl: 'image.url',
     },
     Stories: {
           "title": 'title',
-          "content": 'this is sample content'
+          "content": 'this is sample content',
           "image_url": '/url/example',
           "created_at": 'date string',   
     },
