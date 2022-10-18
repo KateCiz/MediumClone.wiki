@@ -254,7 +254,7 @@ Returns the information about the current user that is logged in.
           "content": "this is sample content",
           "image_url": "/url/example",
           "created_at": "date string",
-          Author: {
+          "Author": {
               "id": 1,
               "firstName": "name",
               "lastName": "last name",
@@ -266,7 +266,7 @@ Returns the information about the current user that is logged in.
           "content": "this is sample content"
           "image_url": "/url/example",
           "created_at": "date string",
-          Author: {
+          "Author": {
               "id": 1,
               "firstName": "name",
               "lastName": "last name",
