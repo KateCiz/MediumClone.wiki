@@ -175,6 +175,19 @@ information.
 
 ## /logout
 * DELETE log out user
+* Request
+  * Method: DELETE
+  * Headers: Content-Type: ?
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: ?
+  * Body: 
+    ```
+     {
+       "Message": "Success"
+     }
+    ```
 
 ## /me 
 * GET current user basic info (AUTHENTICATION REQUIRED)
