@@ -222,10 +222,10 @@ Returns the information about the current user that is logged in.
       "imageUrl": "image.url",
     },
     "Stories": {
-          "title": 'title',
-          "content": 'this is sample content',
-          "image_url": '/url/example',
-          "created_at": 'date string',   
+          "title": "title",
+          "content": "this is sample content",
+          "image_url": "/url/example",
+          "created_at": "date string",   
     },
     "Following": {
           "numFollowing": 10,
