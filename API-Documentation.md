@@ -268,9 +268,9 @@ Returns the information about the current user that is logged in.
           "created_at": 'date string',
           Author: {
               "id": 1,
-              "firstName": 'name',
-              "lastName": 'last name',
-              "profile_image_url": 'image/url'
+              "firstName": "name",
+              "lastName": "last name",
+              "profile_image_url": "image/url",
               }   
          }   
     ],
