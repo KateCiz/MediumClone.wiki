@@ -250,22 +250,22 @@ Returns the information about the current user that is logged in.
     ```json
        "Stories": [{
           "id": 1,
-          "title": 'title',
-          "content": 'this is sample content'
-          "image_url": '/url/example',
-          "created_at": 'date string',
+          "title": "title",
+          "content": "this is sample content",
+          "image_url": "/url/example",
+          "created_at": "date string",
           Author: {
               "id": 1,
-              "firstName": 'name',
-              "lastName": 'last name',
-              "profile_image_url": 'image/url'
+              "firstName": "name",
+              "lastName": "last name",
+              "profile_image_url": "image/url",
               },
        {
           "id": 1,
-          "title": 'title',
-          "content": 'this is sample content'
-          "image_url": '/url/example',
-          "created_at": 'date string',
+          "title": "title",
+          "content": "this is sample content"
+          "image_url": "/url/example",
+          "created_at": "date string",
           Author: {
               "id": 1,
               "firstName": "name",
