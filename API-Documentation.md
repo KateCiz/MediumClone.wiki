@@ -219,15 +219,15 @@ Returns the information about the current user that is logged in.
       "id": 1,
       "firstName": "John",
       "lastName": "Smith",
-      "imageUrl: 'image.url',
+      "imageUrl": "image.url",
     },
-    Stories: {
+    "Stories": {
           "title": 'title',
           "content": 'this is sample content',
           "image_url": '/url/example',
           "created_at": 'date string',   
     },
-    Following: {
+    "Following": {
           "numFollowing": 10,
           "numFollowers": 5,
     },
@@ -248,7 +248,7 @@ Returns the information about the current user that is logged in.
   * Body:
 
     ```json
-       Stories: [{
+       "Stories": [{
           "id": 1,
           "title": 'title',
           "content": 'this is sample content'
