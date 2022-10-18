@@ -203,20 +203,18 @@ Returns the information about the current user that is logged in.
 
 ## /profiles/:userId
 * GET an author profile (includes stories owned by a user)
-
-If Profile is Current User's:
-* Require Authentication: true
+* Require Authentication: False
 * Request
   * Method: GET
   * Body: none
 
-* Successful Response
+* Successful Response 
   * Status Code: 200
   * Headers:
-    * Content-Type: ?
+    * Content-Type: 'application/json'
   * Body:
 
-    ```
+    ```json
     {
       "id": 1,
       "firstName": "John",
@@ -224,43 +222,69 @@ If Profile is Current User's:
       "imageUrl: 'image.url'
     },
     Stories: {
-    
+          "title": 'title',
+          "content": 'this is sample content'
+          "image_url": '/url/example',
+          "created_at": 'date string',   
     },
     Following: {
-    }
-    ```
-
-If Profile is Another Users:
-* Require Authentication: false
-* Request
-  * Method: GET
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: ?
-  * Body:
-
-    ```
-    {
-      "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
-      "imageUrl: 'image.url'
-      "bio": 'this is a user's bio'
+          "numFollowing": 10,
+          "numFollowers": 5,
     },
-    Stories: {
     
-    },
-    Followers: {
-                "totalFollowers": 400
-    }
     ```
 
 ## /stories
 * GET user feed
+* Require Authentication: False
+* Request
+  * Method: GET
+  * Body: none
+
+* Successful Response 
+  * Status Code: 200
+  * Headers:
+    * Content-Type: 'application/json'
+  * Body:
+
+    ```json
+       Stories: [{
+          "id": 1,
+          "title": 'title',
+          "content": 'this is sample content'
+          "image_url": '/url/example',
+          "created_at": 'date string',
+          Author: {
+              "id": 1,
+              "firstName": 'name',
+              "lastName": 'last name',
+              "profile_image_url": 'image/url'
+              },
+       {
+          "id": 1,
+          "title": 'title',
+          "content": 'this is sample content'
+          "image_url": '/url/example',
+          "created_at": 'date string',
+          Author: {
+              "id": 1,
+              "firstName": 'name',
+              "lastName": 'last name',
+              "profile_image_url": 'image/url'
+              }   
+         }   
+    ],
+    
+    ```
+
 * POST user story (AUTHENTICATION REQUIRED)
+* Require Authentication: true
+* Request
+  * Method: POST
+  * Body: 
+     ```
+        {}
+      ```
 
 ## /stories/:storyId
 * GET single story
