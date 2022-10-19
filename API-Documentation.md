@@ -7,10 +7,10 @@ All endpoints that require a current user to be logged in.
 * Error Response: Require authentication
   * Status Code: 401
   * Headers:
-    * Content-Type: ?
+    * Content-Type: 'application/json'
   * Body:
 
-    ```
+    ```json
     {
       "message": "Authentication required",
       "statusCode": 401
@@ -26,10 +26,10 @@ correct role(s) or permission(s).
 * Error Response: Require proper authorization
   * Status Code: 403
   * Headers:
-    * Content-Type: ?
+    * Content-Type: 'application/json'
   * Body:
 
-    ```
+    ```json
     {
       "message": "Forbidden",
       "statusCode": 403
@@ -48,10 +48,11 @@ user's information.
 
 Example Request Body:
 
-```{
+```json
+{
   "user": {
     "firsName": "Jacob",
-    "lastName: "Sample",
+    "lastName": "Sample",
     "email": "jake@jake.jake",
     "password": "jakejake"
   }
@@ -61,10 +62,10 @@ Example Request Body:
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: ?
+    * Content-Type: 'application/json'
   * Body:
 
-    ```
+    ```json
     {
       "id": 1,
       "firstName": "John",
@@ -77,10 +78,10 @@ Example Request Body:
 * Error response: User already exists with the specified email
   * Status Code: 403
   * Headers:
-    * Content-Type: ?
+    * Content-Type: 'application/json'
   * Body:
 
-    ```
+    ```json
     {
       "message": "User already exists",
       "statusCode": 403,
@@ -93,10 +94,10 @@ Example Request Body:
 * Error response: Body validation errors
   * Status Code: 400
   * Headers:
-    * Content-Type: ?
+    * Content-Type: 'application/json'
   * Body:
 
-    ```
+    ```json
     {
       "message": "Validation error",
       "statusCode": 400,
@@ -117,10 +118,10 @@ information.
 * Request
   * Method: POST
   * Headers:
-    * Content-Type: ?
+    * Content-Type: 'application/json'
   * Body:
 
-    ```
+    ```json
     {
       "email": "john.smith@gmail.com",
       "password": "secret password"
@@ -130,10 +131,10 @@ information.
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: ?
+    * Content-Type: 'application/json'
   * Body:
 
-    ```
+    ```json
     {
       "id": 1,
       "firstName": "John",
@@ -146,10 +147,10 @@ information.
 * Error Response: Invalid credentials
   * Status Code: 401
   * Headers:
-    * Content-Type: ?
+    * Content-Type: 'application/json'
   * Body:
 
-    ```
+    ```json
     {
       "message": "Invalid credentials",
       "statusCode": 401
@@ -159,10 +160,10 @@ information.
 * Error response: Body validation errors
   * Status Code: 400
   * Headers:
-    * Content-Type: ?
+    * Content-Type: 'application/json'
   * Body:
 
-    ```
+    ```json
     {
       "message": "Validation error",
       "statusCode": 400,
@@ -178,12 +179,13 @@ information.
 * Request
   * Method: DELETE
   * Headers: Content-Type: ?
+
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: ?
+    * Content-Type: 'application/json'
   * Body: 
-    ```
+    ```json
      {
        "Message": "Success"
      }
@@ -202,10 +204,10 @@ Returns the information about the current user that is logged in.
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: ?
+    * Content-Type: 'application/json'
   * Body:
 
-    ```
+    ```json
     {
       "id": 1,
       "firstName": "John",
@@ -248,7 +250,7 @@ Returns the information about the current user that is logged in.
     ```
 
 ## /stories
-* GET user feed
+* Method: GET user feed
 * Require Authentication: False
 * Request
   * Method: GET
@@ -261,7 +263,9 @@ Returns the information about the current user that is logged in.
   * Body:
 
     ```json
-       "Stories": [{
+
+       "Stories": [
+        {
           "id": 1,
           "title": "title",
           "content": "this is sample content",
@@ -272,37 +276,173 @@ Returns the information about the current user that is logged in.
               "firstName": "name",
               "lastName": "last name",
               "profile_image_url": "image/url",
-              },
-       {
-          "id": 1,
+             },
+        },
+        {
+          "id": 2,
           "title": "title",
           "content": "this is sample content"
           "image_url": "/url/example",
           "created_at": "date string",
           "Author": {
-              "id": 1,
+              "id": 2,
               "firstName": "name",
               "lastName": "last name",
-              "profile_image_url": "image/url",
-              }   
-         }   
-    }]
-    
-    ```
-
+              "profile_image_url": "image/url"
+             }   
+         },   
+      ]   
+  ```
 * POST user story (AUTHENTICATION REQUIRED)
 * Require Authentication: true
 * Request
   * Method: POST
   * Body: 
-     ```
-        {}
+     ```json
+        {
+         "title": "This is my story",
+         "content": "lorem ipsum....",
+         "image_url": "this will be optional/can be null",
+        }
       ```
 
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "title": "This article is about tennis",
+      "content": "Tennis is fun. Tennis is cool.",
+      "image_url": "In person",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "title": "title is required",
+        "content": "content is required",
+        "image_url": "this must be a url",
+      }
+    }
+    ```
+
 ## /stories/:storyId
-* GET single story
-* UPDATE story  (AUTHENTICATION REQUIRED)
-* DELETE story  (AUTHENTICATION REQUIRED)
+* Method: GET single story
+* Require Authentication: false
+* Body: none
+
+* Successful Response 
+  * Status Code: 200
+  * Headers:
+    * Content-Type: 'application/json'
+  * Body:
+```json
+    {
+      "id": 1,
+      "userId": 1,
+      "title": "Evening Tennis on the Water",
+      "content": "Enjoy rounds of tennis with a tight-nit group of people on the water facing the Brooklyn Bridge. Singles or doubles.",
+      "image_url": "image/url"
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36",
+      "Author": {
+          "id": 2,
+          "firstName": "name",
+          "lastName": "last name",
+          "profile_image_url": "image/url"
+        },
+      "Likes": {
+        "numLikes": 3,
+      },
+     "Comments": {
+        "numComments": 10,
+      },
+
+    }
+```
+* UPDATE A STORY
+* Method: PUT   
+* AUTHENTICATION REQUIRED: true
+* Request
+  * Body: 
+     ```json
+        {
+         "title": "This is my story",
+         "content": "lorem ipsum....",
+         "image_url": "this will be optional/can be null",
+        }
+      ```
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "title": "This article is about tennis",
+      "content": "Tennis is fun. Tennis is cool.",
+      "image_url": "In person",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "title": "title is required",
+        "content": "content is required",
+        "image_url": "this must be a url",
+      }
+    }
+    ```
+
+
+* Method: DELETE  
+* AUTHENTICATION REQUIRED: true
+* Request:
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+    
 
 ## /profiles/:userId/follows
 * GET list of authors followed
@@ -318,7 +458,32 @@ Returns the information about the current user that is logged in.
 * UPDATE/DELETE unlike a comment (AUTHENTIFICATION REQUIRED)
 
 ## /stories/:storyId/comments
-* GET comments on a story
+* Method: GET comments on a story
+* Authentication Required: false
+* Body: none
+
+* Successful Response:
+   * Status Code: 200
+   * Headers:
+    * Content-Type: 'application/json'
+  * Body:
+```json
+{
+  "comments": [{
+    "id": 1,
+    "createdAt": "2016-02-18T03:22:56.637Z",
+    "updatedAt": "2016-02-18T03:22:56.637Z",
+    "content": "i like this story",
+    "author": {
+      "firstName": "jake",
+      "lastName": "jacobson",
+      "profile_image_url": "https://i.stack.imgur.com/xHWG8.jpg",
+    }
+  }]
+}
+
+```
+
 * POST to comments on a story (AUTHENTIFICATION REQUIRED)
 
 ## /comments/:commentId
