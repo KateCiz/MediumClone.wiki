@@ -498,12 +498,74 @@ Unfollow User
         ```    
 
 ## /stories/:storyId/likes
-* POST like a story (AUTHENTIFICATION REQUIRED)
-* UPDATE/DELETE unlike a story (AUTHENTIFICATION REQUIRED)
+* Method: POST (like a story) 
+* AUTHENTICATION REQUIRED: True
+* Body: none
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+        ```json
+            {
+                "message": "Successfully liked story"
+            }
+        ```
+
+
+
+* Method: UPDATE/DELETE (unlike a story) 
+* AUTHENTICATION REQUIRED: True
+* Body: none
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+        ```json
+            {
+                "message": "Successfully un-liked story"
+            }
+        ```
 
 ## /comments/:commentId/likes
-* POST like a comment (AUTHENTIFICATION REQUIRED)
-* UPDATE/DELETE unlike a comment (AUTHENTIFICATION REQUIRED)
+* Method: POST (like a comment) 
+* AUTHENTICATION REQUIRED: True
+* Body: none
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+        ```json
+            {
+                "message": "Successfully liked a comment"
+            }
+        ```
+
+
+
+* Method: UPDATE/DELETE (unlike a comment) 
+* AUTHENTICATION REQUIRED: True
+* Body: none
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+        ```json
+            {
+                "message": "Successfully un-liked story"
+            }
+        ```
 
 ## /stories/:storyId/comments
 * Method: GET comments on a story
