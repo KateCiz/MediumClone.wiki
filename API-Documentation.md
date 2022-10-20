@@ -596,7 +596,77 @@ Unfollow User
 
 * POST to comments on a story (AUTHENTIFICATION REQUIRED)
 
+
 ## /comments/:commentId
-* UPDATE comment
-* POST a reply to a specific comment
-* DELETE comment
+* Method: PUT (Update)
+* AUTHENTICATION REQUIRED: True
+* Authorization Required: true (user must own comment)
+* Body: 
+    ```json 
+        {
+            "comment:"{
+                "content": "this is a comment"
+            }
+
+        }
+    ```
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+    ```json
+                {
+        "comment": {
+        "id": 1,
+        "createdAt": "2016-02-18T03:22:56.637Z",
+        "updatedAt": "2016-02-18T03:22:56.637Z",
+        "content": "It takes a Jacobian",
+        "author": {
+            "username": "jake",
+            "bio": "I work at statefarm",
+            "image": "https://i.stack.imgur.com/xHWG8.jpg",
+            }
+        }
+    }
+           
+    ```
+* Method: POST (reply to a specific comment)
+* Authentication Required: True
+* Body:
+```json
+            {
+    "comment": {
+    "id": 1,
+    "createdAt": "2016-02-18T03:22:56.637Z",
+    "updatedAt": "2016-02-18T03:22:56.637Z",
+    "content": "It takes a Jacobian",
+    "author": {
+      "firstName": "jake",
+      "lastName": "jacobson",
+      "profile_image_url": "https://i.stack.imgur.com/xHWG8.jpg",
+    }
+  }
+} 
+```
+
+
+Request:
+* Method: DELETE (Delete a Comment) 
+* AUTHENTICATION REQUIRED: True
+* Authorization required: True (user must own comment)
+* Body: none
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+        ```json
+            {
+                "message": "Successfully deleted comment"
+            }
+        ```
