@@ -22,6 +22,9 @@
 - User can like a story
 - User can unlike a story
 - User can see how many likes there are on a story
+- User can like a comment
+- User can unlike a comment
+- User can see how many likes there are on a comment
 
 # Bonus: Topics/categories
 - User can follow another user
