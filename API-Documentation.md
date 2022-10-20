@@ -445,9 +445,57 @@ Returns the information about the current user that is logged in.
     
 
 ## /profiles/:userId/follows
-* GET list of authors followed
-* POST follow another user (AUTHENTICATION REQUIRED)
-* UPDATE/DELETE unfollow another user (AUTHENTIFICATION REQUIRED)
+list of authors followed
+* Method: GET 
+* Require Authentication: false
+* Body: none
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+        ```json
+            {
+                "firstName": "Bob",
+                "lastName": " Cruz",
+                "imageUrl": "http://image.url"
+            }    
+        ```
+* Method: POST (follow another user) 
+* AUTHENTICATION REQUIRED: True
+* Body: none (get userId from param)
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+        ```json
+            {
+                "message": "Successfully Un-followed user"
+            }
+        ```
+
+
+Unfollow User
+* Method:UPDATE/DELETE 
+* AUTHENTICATION REQUIRED: True
+* Body: none
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+        ```json
+            {
+                "message": "Successfully Un-followed user"
+            }
+        ```    
 
 ## /stories/:storyId/likes
 * POST like a story (AUTHENTIFICATION REQUIRED)
