@@ -594,7 +594,42 @@ Unfollow User
 
 ```
 
-* POST to comments on a story (AUTHENTIFICATION REQUIRED)
+Comment on a Story
+* Method: POST
+* AUTHENTICATION REQUIRED: True
+* Body: 
+    ```json 
+        {
+            "comment:"{
+                "content": "this is a comment"
+            }
+
+        }
+    ```
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:    
+```json
+            {
+    "comment": {
+    "id": 1,
+    "storyId": 2,
+    "createdAt": "2016-02-18T03:22:56.637Z",
+    "updatedAt": "2016-02-18T03:22:56.637Z",
+    "content": "It takes a Jacobian",
+    "author": {
+      "firstName": "jake",
+      "lastName": "jacobson",
+      "profile_image_url": "https://i.stack.imgur.com/xHWG8.jpg",
+    }
+  }
+} 
+```
+
 
 
 ## /comments/:commentId
@@ -635,11 +670,27 @@ Unfollow User
     ```
 * Method: POST (reply to a specific comment)
 * Authentication Required: True
-* Body:
+* Body: 
+    ```json 
+        {
+            "comment:"{
+                "content": "this is a comment"
+            }
+
+        }
+    ```
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:    
 ```json
             {
     "comment": {
     "id": 1,
+    "storyId": 2,
+    "replyId": 3,
     "createdAt": "2016-02-18T03:22:56.637Z",
     "updatedAt": "2016-02-18T03:22:56.637Z",
     "content": "It takes a Jacobian",
